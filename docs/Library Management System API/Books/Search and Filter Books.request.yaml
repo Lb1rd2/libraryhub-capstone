@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{baseUrl}}/books?search=le&genreId=1&page=1&limit=10"
+method: GET
+queryParams:
+  search: le
+  genreId: "1"
+  page: "1"
+  limit: "10"
+order: 2000

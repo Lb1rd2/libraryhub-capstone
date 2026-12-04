@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/genres/1"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Science Fiction & Futurism"
+    }
+order: 4000

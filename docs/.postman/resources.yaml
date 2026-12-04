@@ -1,0 +1,7 @@
+# Use this workspace to collaborate
+workspace:
+  id: 3d1e1dd6-cb35-42dc-8af6-90f68c4a324c
+
+localResources:
+  collections:
+    - ../Library Management System API

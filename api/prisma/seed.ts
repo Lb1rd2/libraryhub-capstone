@@ -66,6 +66,21 @@ async function main() {
     create: { email: 'patron@example.com', name: 'Test Patron', password, role: 'PATRON' },
   });
 
+  const spaces = [
+    { name: 'Quiet Study Room', capacity: 4 },
+    { name: 'Group Discussion Room', capacity: 8 },
+    { name: 'Computer Lab', capacity: 20 },
+    { name: 'Meeting Room', capacity: 12 },
+  ];
+  for (const space of spaces) {
+    await prisma.space.upsert({
+      where: { name: space.name },
+      update: {},
+      create: space,
+    });
+  }
+
+
   console.log('Seeded.');
 }
 

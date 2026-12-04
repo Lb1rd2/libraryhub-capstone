@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/genres"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Poetry"
+    }
+order: 1000

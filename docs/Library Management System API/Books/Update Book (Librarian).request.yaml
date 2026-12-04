@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/books/1"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "totalCopies": 5
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+order: 5000

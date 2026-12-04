@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/borrow-requests"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "bookIds": [
+        1,
+        2
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+order: 1000
