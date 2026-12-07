@@ -10,6 +10,7 @@ import { GenresModule } from './genres/genres.module';
 import { AuthModule } from './auth/auth.module';
 import { BorrowRequestsModule } from './borrow-requests/borrow-requests.module';
 import { BookingsModule } from './bookings/bookings.module';
+import { AuditModule } from './audit/audit.module';
 
 @Module({
   imports: [
@@ -21,6 +22,7 @@ import { BookingsModule } from './bookings/bookings.module';
     AuthModule,
     BorrowRequestsModule,
     BookingsModule,
+    AuditModule,
   ],
   controllers: [AppController],
   providers: [
@@ -29,3 +31,4 @@ import { BookingsModule } from './bookings/bookings.module';
   ],
 })
 export class AppModule {}
+

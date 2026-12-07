@@ -69,3 +69,8 @@ export type Space = Prisma.SpaceModel
  * 
  */
 export type Booking = Prisma.BookingModel
+/**
+ * Model AuditLog
+ * 
+ */
+export type AuditLog = Prisma.AuditLogModel

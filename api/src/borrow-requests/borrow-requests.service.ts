@@ -1,9 +1,10 @@
-import {
+﻿import {
   BadRequestException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import { AuditService } from '../audit/audit.service';
 import { BorrowStatus } from '../generated/prisma/client';
 import { CreateBorrowRequestDto } from './dto/create-borrow-request.dto';
 import { calculateFine } from './fine-calculator';
@@ -21,7 +22,10 @@ const ALLOWED: Record<BorrowStatus, BorrowStatus[]> = {
 
 @Injectable()
 export class BorrowRequestsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly audit: AuditService,
+  ) {}
 
   async create(userId: number, dto: CreateBorrowRequestDto) {
     const books = await this.prisma.book.findMany({
@@ -66,7 +70,13 @@ export class BorrowRequestsService {
     });
   }
 
-  async update(id: number, status: BorrowStatus) {
+  async update(id: number, status: BorrowStatus, actorId: number) {
+    const updated = await this.applyUpdate(id, status);
+    await this.audit.record(actorId, status, 'BorrowRequest', id, `Status changed to ${status}`);
+    return updated;
+  }
+
+  private async applyUpdate(id: number, status: BorrowStatus) {
     const request = await this.prisma.borrowRequest.findUnique({
       where: { id },
       include: { book: true },

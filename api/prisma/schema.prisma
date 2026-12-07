@@ -96,3 +96,15 @@ model Booking {
 
   @@index([spaceId, startTime, endTime])
 }
+model AuditLog {
+  id        Int      @id @default(autoincrement())
+  actorId   Int
+  action    String
+  entity    String
+  entityId  Int
+  details   String?
+  createdAt DateTime @default(now())
+
+  @@index([actorId])
+  @@index([createdAt])
+}

@@ -1,4 +1,4 @@
-import {
+﻿import {
   Body,
   Controller,
   Get,
@@ -55,7 +55,8 @@ export class BorrowRequestsController {
   update(
     @Param('id', ParseIntPipe) id: number,
     @Body() dto: UpdateBorrowRequestDto,
+    @Req() req: AuthedRequest,
   ) {
-    return this.borrowRequestsService.update(id, dto.status);
+    return this.borrowRequestsService.update(id, dto.status, req.user.id);
   }
 }
